@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Déposez votre candidature de photographe auprès d’APC.">
+  <meta name="theme-color" content="#070b16">
+  <title>Devenir contributeur — APC IMAGES</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/components/nav-links.js"></script>
+  <script src="js/contributor.js" defer></script>
+</head>
+<body data-protected="true">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="APC — accueil">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span class="brand-copy">
+          <span class="brand-name">APC<span class="brand-dot">.</span></span>
+          <span class="brand-tagline">La banque d’images d’Afrique et du monde</span>
+        </span>
+      </a>
+
+      <div class="nav-actions nav-actions-desktop" data-auth-actions>
+        <a class="contributor-link" href="devenir-contributeur.html">Devenir contributeur</a>
+        <a class="btn btn-outline" href="connexion.html">Connexion</a>
+        <a class="btn btn-signup" href="connexion.html#inscription">S'inscrire</a>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="nav-panel" id="site-nav">
+      <div class="container nav-panel-inner">
+        <nav class="category-nav" aria-label="Rubriques éditoriales">
+          <ul class="category-tabs">
+            <li class="category-item category-item-link">
+              <a class="category-link ap-home-link" href="/" title="Retour à l’accueil">Accueil <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Actualité <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Actualité</h2>
+                      <p>L'instant camerounais, vu par nos objectifs.</p>
+                      <a class="mega-all" href="/rubrique/actualite">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/actualite/politique"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Politique</strong><small>Pouvoir, institutions et grands débats.</small></span></a></li>
+                      <li><a href="/rubrique/actualite/elections"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Élections</strong><small>Campagnes, scrutins et résultats.</small></span></a></li>
+                      <li><a href="/rubrique/actualite/societe"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Société</strong><small>Portraits et mouvements de la rue.</small></span></a></li>
+                      <li><a href="/rubrique/actualite/vie-publique"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Vie publique</strong><small>Les visages de l'action publique.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Sport <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Sport</h2>
+                      <p>L'énergie du jeu, du stade aux tribunes.</p>
+                      <a class="mega-all" href="/rubrique/sport">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/sport/lions-indomptables"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Lions Indomptables</strong><small>Les Canérons en action.</small></span></a></li>
+                      <li><a href="/rubrique/sport/elite-one"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Elite One</strong><small>Le championnat, jour après jour.</small></span></a></li>
+                      <li><a href="/rubrique/sport/stades"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Stades</strong><small>Architectures et ambiances de tribunes.</small></span></a></li>
+                      <li><a href="/rubrique/sport/supporters"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Supporters</strong><small>Une culture, des voix, des couleurs.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Culture <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Culture</h2>
+                      <p>Héritages, fêtes et créations contemporaines.</p>
+                      <a class="mega-all" href="/rubrique/culture">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/culture/ngondo"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Ngondo</strong><small>La rencontre des peuples Sawa.</small></span></a></li>
+                      <li><a href="/rubrique/culture/nguon"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Nguon</strong><small>La fête de la chefferie Bamoun.</small></span></a></li>
+                      <li><a href="/rubrique/culture/chefferies"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Chefferies</strong><small>Traditions et autorités locales.</small></span></a></li>
+                      <li><a href="/rubrique/culture/musique"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Musique</strong><small>Scènes, artistes et rythmes.</small></span></a></li>
+                      <li><a href="/rubrique/culture/festivals"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Festivals</strong><small>Les rendez-vous culturels du pays.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Vie quotidienne <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Vie quotidienne</h2>
+                      <p>Les scènes du quotidien qui racontent le pays.</p>
+                      <a class="mega-all" href="/rubrique/vie-quotidienne">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/vie-quotidienne/marches"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Marchés</strong><small>Couleurs et échanges au quotidien.</small></span></a></li>
+                      <li><a href="/rubrique/vie-quotidienne/moto-taxi"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Moto-taxi</strong><small>Le pouls des villes camerounaises.</small></span></a></li>
+                      <li><a href="/rubrique/vie-quotidienne/port-de-douala"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Port de Douala</strong><small>Le cœur logistique du pays.</small></span></a></li>
+                      <li><a href="/rubrique/vie-quotidienne/ecoles"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Écoles</strong><small>La jeunesse et ses apprentissages.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Tourisme <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Tourisme</h2>
+                      <p>Paysages, parcs et sites d'exception.</p>
+                      <a class="mega-all" href="/rubrique/tourisme">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/tourisme/kribi"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Kribi</strong><small>Plages et soleil du Sud.</small></span></a></li>
+                      <li><a href="/rubrique/tourisme/mont-fako"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Mont Fako</strong><small>Au sommet de la montagne Cameroun.</small></span></a></li>
+                      <li><a href="/rubrique/tourisme/waza"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Waza</strong><small>Safari dans le nord du pays.</small></span></a></li>
+                      <li><a href="/rubrique/tourisme/dja"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Dja</strong><small>La forêt classée au patrimoine mondial.</small></span></a></li>
+                      <li><a href="/rubrique/tourisme/chutes-de-la-lobe"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Chutes de la Lobé</strong><small>Les cascades qui tombent dans la mer.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+
+            <li class="category-item">
+              <details class="category-dropdown">
+                <summary>Économie <svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <div class="mega-content">
+                  <div class="container mega-inner">
+                    <div class="mega-intro">
+                      <span class="mega-eyebrow">Rubrique</span>
+                      <h2>Économie</h2>
+                      <p>Les filières et les visages du progrès.</p>
+                      <a class="mega-all" href="/rubrique/economie">Toutes les images <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                    </div>
+                    <ul class="mega-links">
+                      <li><a href="/rubrique/economie/cacao"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Cacao</strong><small>Une filière qui fait vivre des millions.</small></span></a></li>
+                      <li><a href="/rubrique/economie/cafe"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Café</strong><small>Des plantations aux tasses.</small></span></a></li>
+                      <li><a href="/rubrique/economie/agriculture"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Agriculture</strong><small>Savoir-faire et terres cultivées.</small></span></a></li>
+                      <li><a href="/rubrique/economie/port"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Port</strong><small>Commerce, fret et échanges.</small></span></a></li>
+                      <li><a href="/rubrique/economie/startups"><svg class="mega-icon" aria-hidden="true"><use href="#icon-arrow"/></svg><span><strong>Startups</strong><small>Une génération d'entrepreneurs.</small></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="category-item category-item-link">
+              <a class="category-link" href="/journalistes" title="Liste des journalistes">Liste des journalistes <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions nav-actions-mobile" data-auth-actions>
+          <a class="contributor-link" href="devenir-contributeur.html">Devenir contributeur</a>
+          <a class="btn btn-outline" href="connexion.html">Connexion</a>
+          <a class="btn btn-signup" href="connexion.html#inscription">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <span class="eyebrow">Candidature photographe</span>
+      <h1>Rejoignez la banque d’images d’Afrique et du monde.</h1>
+      <p>Partagez votre identité, votre parcours et deux exemples de votre travail. Notre équipe étudiera votre dossier.</p>
+      <p><a class="contributor-link" href="index.html#tarifs">Consulter les tarifs et les règles d’utilisation →</a></p>
+    </section>
+
+    <section class="container" id="candidature">
+      <div class="gate" id="auth-gate">
+        <div class="gate-icon" aria-hidden="true">🔒</div>
+        <h2>Connectez-vous pour candidater</h2>
+        <p>Un compte APC est nécessaire pour déposer une candidature et en suivre l'avancement.</p>
+        <div class="hero-actions">
+          <a class="btn btn-signup" href="connexion.html?redirect=%2Fdevenir-contributeur.html">Se connecter</a>
+          <a class="btn btn-ghost" href="connexion.html#inscription">Créer un compte</a>
+        </div>
+      </div>
+
+      <div id="application-area" hidden>
+        <div class="status-card" id="application-status" hidden></div>
+
+        <form class="application-form" id="application-form" novalidate>
+          <div class="form-grid">
+            <h3 class="form-section-title">Identité</h3>
+            <div class="field"><label for="last_name">Nom</label><input id="last_name" name="last_name" type="text" autocomplete="family-name" required></div>
+            <div class="field"><label for="first_name">Prénom</label><input id="first_name" name="first_name" type="text" autocomplete="given-name" required></div>
+            <div class="field"><label for="city">Ville</label><input id="city" name="city" type="text" autocomplete="address-level2" required></div>
+            <div class="field">
+              <label for="country">Pays</label>
+              <select id="country" name="country" required>
+                <option value="Cameroun" selected>Cameroun</option>
+                <option value="Bénin">Bénin</option>
+                <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Nigeria">Nigeria</option>
+                <option value="Sénégal">Sénégal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone</label>
+              <div class="phone-input">
+                <span class="phone-prefix" aria-hidden="true">+237</span>
+                <input id="phone" name="phone_local" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="6 12 34 56 78" maxlength="16" required>
+              </div>
+              <span class="field-hint">9 chiffres après l'indicatif du Cameroun.</span>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp</label>
+              <div class="phone-input">
+                <span class="phone-prefix" aria-hidden="true">+237</span>
+                <input id="whatsapp" name="whatsapp_local" type="tel" inputmode="numeric" placeholder="6 12 34 56 78" maxlength="16" required>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">À propos</h3>
+            <div class="field field-full"><label for="bio">Biographie</label><textarea id="bio" name="bio" placeholder="Parlez de votre parcours et de votre style photographique." required></textarea></div>
+
+            <h3 class="form-section-title">Documents et images</h3>
+            <div class="field field-full">
+              <span class="field-label" id="profile-label">Photo de profil (4x4)</span>
+              <input class="sr-only-file" id="profile_photo" name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-labelledby="profile-label">
+              <div class="photo-dropzone" data-dropzone="profile" role="button" tabindex="0" aria-labelledby="profile-label">
+                <span class="photo-dropzone-icon" aria-hidden="true">＋</span>
+                <span>Choisir ou déposer votre photo de profil</span>
+                <small>JPEG, PNG ou WebP · 10 Mo maximum.</small>
+              </div>
+              <div class="photo-list" id="profile-preview" aria-live="polite"></div>
+            </div>
+            <div class="field field-full">
+              <span class="field-label" id="samples-label">Deux photos d'échantillon <span class="photo-counter" id="samples-count">0 / 2</span></span>
+              <input class="sr-only-file" id="sample_photos" name="sample_photos" type="file" accept="image/jpeg,image/png,image/webp" multiple tabindex="-1" aria-labelledby="samples-label">
+              <div class="photo-dropzone" data-dropzone="samples" role="button" tabindex="0" aria-labelledby="samples-label">
+                <span class="photo-dropzone-icon" aria-hidden="true">＋</span>
+                <span>Ajouter vos photos d'échantillon</span>
+                <small>Choisissez les deux en une fois ou ajoutez-les une par une.</small>
+              </div>
+              <div class="photo-list" id="samples-preview" aria-live="polite"></div>
+            </div>
+            <div class="field field-full">
+              <label for="press_card">Carte de presse (optionnel)</label>
+              <input id="press_card" name="press_card" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="field-hint">Conservée dans un espace privé, visible uniquement par l'administration.</span>
+            </div>
+          </div>
+
+          <div class="auth-alert" id="application-alert" role="alert" hidden></div>
+          <div class="form-actions">
+            <button class="btn btn-signup" type="submit">Envoyer ma candidature</button>
+            <p>Les fichiers sont transmis directement au serveur sécurisé APC.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> APC IMAGES. La banque d’images d’Afrique et du monde.</span>
+      <span>Espace membre sécurisé</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* ============================================================
+   APC IMAGES — Composants de la page d'accueil
+   (réutilise les tokens définis dans styles.css)
+   ============================================================ */
+
+#home-app { display: block; }
+
+/* ---------- Accueil en deux blocs ---------- */
+.ap-home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding-block: clamp(1rem, 2vw, 2rem) clamp(3rem, 6vw, 5rem);
+}
+.ap-home-column { min-width: 0; }
+.ap-home-layout .container { width: 100%; }
+
+.ap-home-main .ap-hero {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.ap-home-main .ap-hero h1 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
+.ap-home-main .ap-mosaic { min-height: 230px; grid-template-rows: repeat(5, minmax(34px, 1fr)); }
+.ap-home-main .ap-hero-sticker { right: 0.5rem; bottom: -0.75rem; }
+
+.ap-home-publications { align-self: start; }
+.ap-home-publications .section { padding-block: clamp(1.5rem, 3vw, 2rem); }
+.ap-home-publications .section-head h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.ap-home-publications .ap-photo-grid { grid-template-columns: 1fr; }
+.ap-home-publications .ap-latest-footer { justify-content: flex-start; }
+
+.ap-directory-teaser {
+  margin: 0 0 2.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(244, 178, 92, 0.12), rgba(255, 255, 255, 0.02));
+}
+.ap-directory-teaser h2 { margin: 0.6rem 0; font-size: 1.15rem; }
+.ap-directory-teaser p { color: var(--muted); font-size: 0.85rem; }
+.ap-directory-teaser .btn { margin-top: 1rem; }
+
+@media (max-width: 1080px) {
+  .ap-home-layout { grid-template-columns: 1fr; }
+  .ap-home-publications .ap-photo-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .ap-home-main .ap-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+}
+@media (max-width: 720px) {
+  .ap-home-main .ap-hero { grid-template-columns: 1fr; }
+}
+
+#home-app section[id],
+#home-app article[id],
+#home-app li[id] { scroll-margin-top: 150px; }
+
+/* ---------- Héro ---------- */
+.ap-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+.ap-hero h1 { margin: 1.3rem 0 1.1rem; font-size: clamp(2.5rem, 5.6vw, 4.3rem); }
+.ap-hero p { max-width: 38rem; font-size: 1.05rem; }
+.ap-hero .btn-ghost { border-color: rgba(244, 178, 92, 0.4); }
+
+.ap-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+.ap-hero-stats strong { display: block; font-size: 1.45rem; line-height: 1.2; color: var(--warm); }
+.ap-hero-stats span { font-size: 0.78rem; color: var(--muted); }
+
+.ap-hero-visual { position: relative; }
+.ap-mosaic {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, minmax(54px, 1fr));
+  gap: 0.55rem;
+  min-height: 380px;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow);
+}
+.ap-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+}
+.ap-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 8, 16, 0.78), transparent 65%);
+}
+.ap-tile span {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.7rem;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.ap-tile-a {
+  grid-area: 1 / 1 / 4 / 4;
+  background-image: linear-gradient(150deg, #f4b25c, #b4452f 55%, #2b1430);
+}
+.ap-tile-b {
+  grid-area: 1 / 4 / 3 / 7;
+  background-image: linear-gradient(160deg, #7c83ff, #3b2d7a 60%, #12213f);
+}
+.ap-tile-c {
+  grid-area: 3 / 4 / 6 / 7;
+  background-image: linear-gradient(135deg, #22d3ee, #0e7f9c 45%, #102a43);
+}
+.ap-tile-d {
+  grid-area: 4 / 1 / 6 / 3;
+  background-image: linear-gradient(150deg, #4ade80, #166534 70%);
+}
+.ap-tile-e {
+  grid-area: 4 / 3 / 6 / 4;
+  background-image: linear-gradient(150deg, #fbbf24, #c2410c);
+}
+.ap-hero-sticker {
+  position: absolute;
+  right: -1rem;
+  bottom: -1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(244, 178, 92, 0.35);
+  border-radius: 14px;
+  background: rgba(13, 20, 38, 0.95);
+  box-shadow: var(--shadow);
+}
+.ap-sticker-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(244, 178, 92, 0.16);
+  color: var(--warm);
+  font-size: 1.1rem;
+}
+.ap-hero-sticker strong { display: block; font-size: 0.82rem; }
+.ap-hero-sticker small { display: block; color: var(--muted); font-size: 0.72rem; }
+
+/* ---------- Grille tarifaire interactive ---------- */
+.ap-pricing-shell {
+  margin-top: 2.6rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018));
+  box-shadow: var(--shadow);
+}
+.ap-zone-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.6rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.14);
+}
+.ap-zone-tab {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: max-content;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ap-zone-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.ap-zone-tab.is-active {
+  border-color: rgba(244, 178, 92, 0.45);
+  background: rgba(244, 178, 92, 0.12);
+  color: var(--warm);
+}
+.ap-zone-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.72rem; opacity: 0.75; }
+
+.ap-zone-panel { padding: clamp(1.3rem, 3vw, 2.2rem); }
+.ap-zone-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.ap-zone-head h3 { margin-top: 0.45rem; font-size: 1.55rem; }
+.ap-zone-note {
+  max-width: 22rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(244, 178, 92, 0.35);
+  border-radius: 999px;
+  background: rgba(244, 178, 92, 0.1);
+  color: var(--warm);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: center;
+}
+.ap-zone-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.8rem 0;
+  padding-block: 1.4rem;
+  border-block: 1px solid var(--border);
+}
+.ap-zone-meta h4 { margin: 0 0 0.8rem; color: #c8d0e2; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ap-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.ap-pill {
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #c8d0e2;
+  font-size: 0.78rem;
+}
+.ap-pill-pay { border-color: rgba(34, 211, 238, 0.28); background: rgba(34, 211, 238, 0.07); color: #a5f3fc; }
+
+.ap-table-scroll { overflow-x: auto; }
+.ap-price-table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
+.ap-price-table th,
+.ap-price-table td { padding: 0.95rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.ap-price-table thead th {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.ap-price-table tbody th { font-weight: 600; }
+.ap-price-table tbody tr:last-child th,
+.ap-price-table tbody tr:last-child td { border-bottom: 0; }
+.ap-price-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+.ap-license-scope { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+.ap-alt-price { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.75rem; }
+.ap-conditions { margin-top: 1rem; color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+/* ---------- Abonnements ---------- */
+.ap-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2.6rem;
+}
+.ap-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.ap-plan:hover { transform: translateY(-4px); border-color: rgba(124, 131, 255, 0.45); }
+.ap-plan.is-featured {
+  border-color: rgba(244, 178, 92, 0.5);
+  background: linear-gradient(160deg, rgba(244, 178, 92, 0.12), rgba(255, 255, 255, 0.025));
+}
+.ap-plan-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--warm);
+  color: #1b1206;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.ap-plan h3 { max-width: calc(100% - 6rem); font-size: 1.25rem; }
+.ap-plan-audience { margin-top: 0.55rem; font-size: 0.85rem; }
+.ap-plan-price { margin-top: 1.4rem; color: var(--text); font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
+.ap-plan-old { margin-top: 0.2rem; color: var(--warm); font-size: 0.82rem; text-decoration: line-through; opacity: 0.85; }
+.ap-plan-list { display: grid; gap: 0.45rem; margin: 1.3rem 0; padding: 1.1rem 0 0; border-top: 1px solid var(--border); list-style: none; color: var(--muted); font-size: 0.87rem; }
+.ap-plan-list strong { color: var(--text); }
+.ap-plan-photo { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--border); color: #a5f3fc; font-size: 0.8rem; }
+
+/* ---------- Règles & engagement ---------- */
+.ap-rules { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.ap-rule-list { display: grid; gap: 0.75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.ap-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: #c8d0e2;
+  font-size: 0.92rem;
+  scroll-margin-top: 150px;
+}
+.ap-rule-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(124, 131, 255, 0.18);
+  color: var(--brand-2);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.ap-share-band {
+  position: sticky;
+  top: 150px;
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  border: 1px solid rgba(244, 178, 92, 0.4);
+  border-radius: 24px;
+  background: radial-gradient(circle at 80% 0%, rgba(244, 178, 92, 0.22), transparent 55%), var(--surface);
+  text-align: center;
+}
+.ap-share-label { color: var(--warm); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.ap-share-value { display: block; margin: 0.6rem 0; color: var(--warm); font-size: clamp(3rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -0.06em; }
+.ap-share-band p { margin-bottom: 1.5rem; font-size: 0.9rem; }
+.ap-share-band .btn { width: 100%; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .ap-hero { grid-template-columns: 1fr; }
+  .ap-hero-visual { max-width: 640px; }
+  .ap-rules { grid-template-columns: 1fr; }
+  .ap-share-band { position: static; max-width: 520px; }
+}
+
+@media (max-width: 700px) {
+  .ap-mosaic { min-height: 300px; }
+  .ap-hero-sticker { right: 0.5rem; }
+  .ap-zone-meta { grid-template-columns: 1fr; gap: 1.1rem; }
+  .ap-zone-tab { flex: 0 0 auto; }
+  .ap-zone-tabs { justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .ap-hero-stats { gap: 1.1rem 1.6rem; }
+  .ap-mosaic { min-height: 260px; gap: 0.35rem; }
+  .ap-tile span { font-size: 0.62rem; }
+  .ap-hero-sticker { display: none; }
+  .ap-plan { padding: 1.3rem; }
+  .ap-zone-panel { padding: 1.1rem; }
+  .ap-share-value { font-size: 3.4rem; }
+}

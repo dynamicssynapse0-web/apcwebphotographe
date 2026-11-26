@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="apc-logo-title">
+  <title id="apc-logo-title">Logo APC</title>
+  <defs>
+    <linearGradient id="apc-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c83ff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#apc-gradient)"/>
+  <path d="M18 46 31 18h2l13 28" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 38h16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="48" cy="17" r="4" fill="#ffffff" opacity="0.9"/>
+</svg>
