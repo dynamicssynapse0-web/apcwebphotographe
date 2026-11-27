@@ -704,6 +704,33 @@
   font-size: 0.7rem;
   font-weight: 650;
 }
+.ap-license-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  background: var(--home-soft);
+}
+.ap-license-checkout[hidden],
+.ap-license-continue[hidden],
+.ap-license-pay[hidden] { display: none; }
+.ap-license-checkout input {
+  width: 100%;
+  margin-bottom: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--home-ink);
+  font: inherit;
+  font-size: 0.84rem;
+}
+.ap-license-checkout input:focus { outline: 2px solid var(--home-green-400); outline-offset: 1px; }
+.ap-license-checkout-note { margin: 0.2rem 0 0; color: var(--home-muted); font-size: 0.72rem; line-height: 1.5; }
+.ap-license-checkout-status { margin: 0.4rem 0 0; color: var(--home-green-700); font-size: 0.74rem; font-weight: 700; line-height: 1.5; }
 .ap-license-note { margin-top: 0.8rem; font-size: 0.75rem; line-height: 1.6; }
 .ap-license-foot {
   display: flex;

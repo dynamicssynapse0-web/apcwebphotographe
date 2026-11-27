@@ -32,12 +32,13 @@ export function renderPhotoCard(photo, options = {}) {
 
   return `
     <article class="ap-photo-card" data-photo-id="${escapeHtml(photo.id || '')}">
-      <a class="ap-photo-media" href="${href}" aria-label="Voir les photos de ${name} sur ${subcategory}">
+      <div class="ap-photo-media" data-license-id="${escapeHtml(photo.id || '')}" role="button" tabindex="0" aria-label="Obtenir une licence pour ${title}">
         ${image
-          ? `<img src="${image}" alt="${title}" loading="lazy" decoding="async">`
+          ? `<img src="${image}" alt="${title}" loading="lazy" decoding="async" draggable="false">`
           : '<span class="ap-photo-placeholder">Photo en cours de publication</span>'}
+        <span class="ap-photo-lock" aria-hidden="true"><span class="ap-photo-lock-icon">🔒</span> Télécharger avec licence</span>
         ${featured ? `<span class="ap-photo-rubric">${category} · ${subcategory}</span>` : ''}
-      </a>
+      </div>
       <div class="ap-photo-body">
         ${featured ? '' : `<span class="ap-photo-topic">${category} · ${subcategory}</span>`}
         <h3>${title}</h3>
@@ -62,8 +63,8 @@ export function renderPhotoCard(photo, options = {}) {
               Voir plus de photos de ${name} sur ${subcategory} <span aria-hidden="true">→</span>
             </a>
           ` : ''}
-          <a class="ap-photo-buy" href="/?zone=1#tarifs" title="Ouvrir la grille tarifaire Zones 1 à 6">
-            <span aria-hidden="true">⟇</span> Télécharger / Acheter
+          <a class="ap-photo-buy" href="/?zone=1#tarifs" data-license-id="${escapeHtml(photo.id || '')}" title="Obtenir une licence pour télécharger cette photo">
+            <span aria-hidden="true">🔒</span> Télécharger / Acheter
           </a>
         `}
       </div>

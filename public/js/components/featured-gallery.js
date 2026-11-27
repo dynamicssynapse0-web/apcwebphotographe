@@ -1,4 +1,5 @@
 import { renderPhotoCard } from './photo-card.js';
+import { registerCataloguePhotos } from './photo-download-gate.js';
 
 export function renderFeaturedGallery() {
   return `
@@ -24,7 +25,7 @@ export function renderFeaturedGallery() {
   `;
 }
 
-export async function loadFeaturedPhotos(root, openLicense) {
+export async function loadFeaturedPhotos(root, _openLicense) {
   const grid = root.querySelector('#featured-photos-grid');
   if (!grid) return;
 
@@ -47,15 +48,8 @@ export async function loadFeaturedPhotos(root, openLicense) {
       return;
     }
 
-    const byId = new Map(photos.map((photo) => [String(photo.id), photo]));
     grid.innerHTML = photos.map((photo) => renderPhotoCard(photo, { featured: true })).join('');
-
-    grid.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-license-id]');
-      if (!button || typeof openLicense !== 'function') return;
-      const photo = byId.get(String(button.dataset.licenseId));
-      if (photo) openLicense(photo);
-    });
+    registerCataloguePhotos(photos);
   } catch (error) {
     grid.innerHTML = `<p class="ap-empty">Catalogue momentanément indisponible (${error.message}).</p>`;
   }

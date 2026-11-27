@@ -1,4 +1,5 @@
 import { renderPhotoCard } from '../components/photo-card.js';
+import { registerCataloguePhotos } from '../components/photo-download-gate.js';
 
 export function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
@@ -38,6 +39,7 @@ export function renderPhotos(photos, options = {}) {
     return;
   }
   grid.innerHTML = `<div class="ap-photo-grid">${photos.map((photo) => renderPhotoCard(photo, options)).join('')}</div>`;
+  registerCataloguePhotos(photos);
 }
 
 export function showError(error) {

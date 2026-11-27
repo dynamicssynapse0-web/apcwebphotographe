@@ -40,22 +40,39 @@ function ensureDialog() {
           <ul class="ap-license-payments" id="license-payments"></ul>
         </div>
 
+        <div class="ap-license-checkout" id="license-checkout" hidden>
+          <label for="license-method">Moyen de paiement</label>
+          <select id="license-method"></select>
+
+          <label for="license-phone">Numéro pour le paiement</label>
+          <input id="license-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+237 6XX XXX XXX">
+
+          <p class="ap-license-checkout-note">Le lien de téléchargement reste verrouillé jusqu’à confirmation du paiement.</p>
+          <p class="ap-license-checkout-status" id="license-checkout-status" role="status"></p>
+        </div>
+
         <p class="ap-license-note">${BRAND.licenseConditions}. Le crédit « Photo : Nom / APC Images » est obligatoire.</p>
       </div>
     </div>
 
     <div class="ap-license-foot">
       <button class="btn btn-ghost ap-license-cancel" type="button">Annuler</button>
-      <a class="btn btn-primary ap-license-continue" href="#tarifs">Continuer vers le paiement <span aria-hidden="true">→</span></a>
+      <button class="btn btn-primary ap-license-continue" type="button">Choisir le paiement <span aria-hidden="true">→</span></button>
+      <button class="btn btn-primary ap-license-pay" type="button" hidden>Payer et débloquer <span aria-hidden="true">→</span></button>
     </div>
   `;
   document.body.appendChild(dialog);
 
   const close = dialog.querySelector('.ap-license-close');
   const cancel = dialog.querySelector('.ap-license-cancel');
-  const continueLink = dialog.querySelector('.ap-license-continue');
+  const continueButton = dialog.querySelector('.ap-license-continue');
+  const payButton = dialog.querySelector('.ap-license-pay');
   const zoneSelect = dialog.querySelector('#license-zone');
   const typeSelect = dialog.querySelector('#license-type');
+  const checkout = dialog.querySelector('#license-checkout');
+  const methodSelect = dialog.querySelector('#license-method');
+  const phoneInput = dialog.querySelector('#license-phone');
+  const checkoutStatus = dialog.querySelector('#license-checkout-status');
 
   zoneSelect.innerHTML = ZONES.map((zone) => `
     <option value="${zone.id}">Zone ${zone.number} — ${escapeHtml(zone.region)}</option>
@@ -74,42 +91,47 @@ function ensureDialog() {
       <li>${escapeHtml(payment)}</li>
     `).join('');
 
-    continueLink.href = `#tarifs`;
-    continueLink.dataset.zone = zone.id;
-    continueLink.dataset.license = license.id;
+    methodSelect.innerHTML = zone.payments.map((payment) => `
+      <option value="${escapeHtml(payment)}">${escapeHtml(payment)}</option>
+    `).join('');
+    payButton.innerHTML = `Payer ${escapeHtml(license.price)} <span aria-hidden="true">→</span>`;
+  }
+
+  function resetCheckout() {
+    checkout.hidden = true;
+    continueButton.hidden = false;
+    payButton.hidden = true;
+    phoneInput.value = '';
+    checkoutStatus.textContent = '';
   }
 
   zoneSelect.addEventListener('change', refresh);
   typeSelect.addEventListener('change', refresh);
 
+  continueButton.addEventListener('click', () => {
+    checkout.hidden = false;
+    continueButton.hidden = true;
+    payButton.hidden = false;
+    methodSelect.focus();
+  });
+
+  payButton.addEventListener('click', () => {
+    if (!phoneInput.value.trim()) {
+      checkoutStatus.textContent = 'Saisissez le numéro utilisé pour le paiement.';
+      phoneInput.focus();
+      return;
+    }
+    checkoutStatus.textContent = 'Interface de paiement prête. Connectez un prestataire (MTN MoMo, Orange Money ou Stripe) pour finaliser et débloquer le téléchargement.';
+  });
+
   close.addEventListener('click', () => dialog.close());
   cancel.addEventListener('click', () => dialog.close());
-  continueLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    const zoneId = continueLink.dataset.zone;
-    const licenseId = continueLink.dataset.license;
-    dialog.close();
-
-    // On amène l'utilisateur exactement sur la ligne tarifaire choisie.
-    const tab = Array.from(document.querySelectorAll('.ap-zone-tab'))
-      .find((item) => item.dataset.zone === zoneId);
-    tab?.click();
-
-    requestAnimationFrame(() => {
-      const row = document.querySelector(`#zone-panel tr[data-license="${licenseId}"]`);
-      if (!row) {
-        document.getElementById('tarifs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      row.classList.add('is-selected');
-      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
 
   refresh();
+  dialog.resetCheckout = resetCheckout;
   return dialog;
 }
 
@@ -122,6 +144,8 @@ export function mountLicenseModal() {
 
   return function openLicenseModal(photo) {
     if (!photo) return;
+
+    modal.resetCheckout?.();
 
     const activeZone = document.querySelector('.ap-zone-tab.is-active')?.dataset.zone;
     const zoneSelect = modal.querySelector('#license-zone');
@@ -137,7 +161,7 @@ export function mountLicenseModal() {
     const name = escapeHtml(photo.author?.name || 'Photographe APC');
     const topic = [photo.category, photo.subcategory].filter(Boolean).map(escapeHtml).join(' · ');
     modal.querySelector('#license-photo').innerHTML = `
-      ${photo.imageUrl ? `<img src="${escapeHtml(photo.imageUrl)}" alt="${escapeHtml(photo.title || 'Photo APC Images')}">` : ''}
+      ${photo.imageUrl ? `<img src="${escapeHtml(photo.imageUrl)}" alt="${escapeHtml(photo.title || 'Photo APC Images')}" draggable="false">` : ''}
       <div class="ap-license-photo-meta" id="license-photo-meta">
         <strong>${escapeHtml(photo.title || 'Photo APC Images')}</strong>
         <span>${topic || 'APC Images'}</span>
