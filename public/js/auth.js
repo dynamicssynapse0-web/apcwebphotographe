@@ -16,7 +16,6 @@
   let cachedSession = null;
 
   const LOGGED_OUT_HTML = `
-    <a class="contributor-link" href="devenir-contributeur.html">Devenir contributeur</a>
     <a class="btn btn-outline" href="connexion.html">Connexion</a>
     <a class="btn btn-signup" href="connexion.html#inscription">S'inscrire</a>
   `;
@@ -179,7 +178,7 @@
         label: profile.role === 'super_admin' ? 'Espace Super Admin' : 'Espace Admin',
       };
     }
-    return { href: 'devenir-contributeur.html', label: 'Mon Espace Photographe' };
+    return { href: 'espace-travail.html', label: 'Mon Espace Photographe' };
   }
 
   function displayName(profile, session) {
