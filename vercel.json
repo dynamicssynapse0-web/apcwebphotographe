@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/rubrique", "destination": "/rubrique.html" },
+    { "source": "/rubrique/:path*", "destination": "/rubrique.html" },
+    { "source": "/journalistes", "destination": "/photographes.html" },
+    { "source": "/journaliste/:path*", "destination": "/journaliste.html" },
+    { "source": "/photographes/:path*", "destination": "/photographes.html" },
+    { "source": "/photographe/:path*", "destination": "/photographe.html" },
+    { "source": "/api/:path*", "destination": "/api" }
+  ]
+}

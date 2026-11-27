@@ -31,9 +31,9 @@ export async function loadFeaturedPhotos(root, openLicense) {
   try {
     const response = await fetch('/api/public/photos/latest?limit=6', { credentials: 'same-origin' });
     if (response.status === 404) {
-      throw new Error('API introuvable : ouvrez le site via http://localhost:3000 et démarrez le serveur APC');
+      throw new Error('API non déployée (vérifiez la fonction Vercel /api et les variables Supabase)');
     }
-    if (!response.ok) throw new Error(`Erreur ${response.status}`);
+    if (!response.ok) throw new Error(`Erreur API ${response.status}`);
     const payload = await response.json();
     const photos = Array.isArray(payload.photos) ? payload.photos : [];
 
